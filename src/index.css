@@ -1,0 +1,16 @@
+
+/* Resetarea stilurilor implicite */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* Fontul utilizat de elementele formularului */
+button,
+input {
+  font-family: inherit;
+}
