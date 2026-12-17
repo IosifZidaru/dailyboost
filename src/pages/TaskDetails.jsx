@@ -1,14 +1,14 @@
 
 import { Link, useParams } from "react-router";
+import { useTasks } from "../context/TaskContext";
 
 // Componenta pentru detaliile unei activitati
 function TaskDetails() {
   // Preluam ID-ul activitatii din adresa URL
   const { id } = useParams();
 
-  // Citim activitatile salvate
-  const savedTasks = localStorage.getItem("dailyboost-tasks");
-  const tasks = savedTasks ? JSON.parse(savedTasks) : [];
+  // Preluam activitatile din state-ul global
+const { tasks } = useTasks();
 
   // Cautam activitatea cu ID-ul selectat
   const task = tasks.find(

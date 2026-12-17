@@ -1,18 +1,9 @@
-import { useState, useEffect } from "react";
-
+import { useTasks } from "../context/TaskContext";
 // Componenta pentru pagina de statistici
 function Statistics() {
 
-  // Citim activitatile salvate
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    const savedTasks = localStorage.getItem("dailyboost-tasks");
-
-    if (savedTasks) {
-      setTasks(JSON.parse(savedTasks));
-    }
-  }, []);
+  // Preluam activitatile din Context API
+const { tasks } = useTasks();
 
   // Calculam statisticile
   const totalTasks = tasks.length;

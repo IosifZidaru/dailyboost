@@ -1,57 +1,32 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
+import { useTasks } from "../context/TaskContext";
 
 // Componenta pentru gestionarea activitatilor
 function Tasks() {
 
-  // Incarcam activitatile salvate in browser
-const [tasks, setTasks] = useState(() => {
-  const savedTasks = localStorage.getItem("dailyboost-tasks");
-
-  return savedTasks ? JSON.parse(savedTasks) : [];
-});
+  // Preluam activitatile si functiile din Context API
+const {
+  tasks,
+  addTask: addTaskToContext,
+  toggleTask,
+  deleteTask,
+  toggleFavorite,
+} = useTasks();
  
-
   // Textul introdus de utilizator
   const [taskName, setTaskName] = useState("");
 
-// Salvam activitatile la fiecare modificare
-useEffect(() => {
-  localStorage.setItem(
-    "dailyboost-tasks",
-    JSON.stringify(tasks)
-  );
-}, [tasks]);
+ // Adaugam activitatea prin Context API
+function handleAddTask() {
+  if (!taskName.trim()) return;
 
-  // Functia pentru adaugarea unei activitati
-  function addTask() {
-    if (taskName.trim() === "") return;
+  addTaskToContext(taskName);
+  setTaskName("");
+}
 
-    const newTask = {
-      id: Date.now(),
-      title: taskName,
-      completed: false
-    };
-
-    setTasks([...tasks, newTask]);
-    setTaskName("");
-  }
-
-  // Marcheaza sau demarcheaza o activitate
-  function toggleTask(id) {
-    setTasks(tasks.map((task) =>
-      task.id === id
-        ? { ...task, completed: !task.completed }
-        : task
-    ));
-  }
-
-  // Sterge activitatea selectata
-  function deleteTask(id) {
-    setTasks(tasks.filter((task) => task.id !== id));
-  }
-
+ 
   return (
     <main>
       <h1>My Tasks</h1>
@@ -66,9 +41,9 @@ useEffect(() => {
           onChange={(e) => setTaskName(e.target.value)}
         />
 
-        <button onClick={addTask}>
-          Add Task
-        </button>
+       <button onClick={handleAddTask}>
+  Add Task
+</button>
       </div>
 
       {/* Afisarea activitatilor */}
@@ -90,7 +65,12 @@ useEffect(() => {
 
     <button onClick={() => toggleTask(task.id)}>
       {task.completed ? "Undo" : "Complete"}
-    </button>
+    </button><button
+  className="favorite-btn"
+  onClick={() => toggleFavorite(task.id)}
+>
+  {task.favorite ? "❤️ Unfavorite" : "🤍 Favorite"}
+</button>
 
    <button
   className="delete-btn"
